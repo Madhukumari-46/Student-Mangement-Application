@@ -27,14 +27,46 @@ const userSchema = new mongoose.Schema({
     maxLength: [32, "Password cannot exceed 32 characters!"],
     select: false,
   },
+  role: {
+    type: String,
+    enum: ["student", "parent", "teacher", "admin", "staff"],
+    default: "student",
+  },
+  staffType: {
+    type: String,
+    default: null,
+  },
+  permissions: {
+    type: [String],
+    default: [],
+  },
+  institutionId: {
+    type: mongoose.Schema.ObjectId,
+    ref: "Institution",
+    default: null,
+    index: true,
+  },
+  externalId: {
+    type: String,
+    trim: true,
+    uppercase: true,
+    default: null,
+  },
+  classLevel: { type: String, trim: true, default: "" },
+  section: { type: String, trim: true, default: "" },
+  department: { type: String, trim: true, default: "" },
+  semester: { type: String, trim: true, default: "" },
+  isActive: { type: Boolean, default: true },
+  isVerified: { type: Boolean, default: false },
+  refreshTokenHash: { type: String, select: false, default: null },
   avatar: {
     public_id: {
       type: String,
-      required: true,
+      default: "default_avatar",
     },
     url: {
       type: String,
-      required: true,
+      default: "",
     },
   },
   createdAt: {
@@ -43,11 +75,12 @@ const userSchema = new mongoose.Schema({
   },
 });
 
-userSchema.pre("save", async function () {
+userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) {
-    next();
+    return next();
   }
   this.password = await bcrypt.hash(this.password, 10);
+  next();
 });
 
 userSchema.methods.comparePassword = async function (enteredPassword) {

@@ -23,10 +23,11 @@ export const register = catchAsyncErrors(async (req, res, next) => {
       )
     );
   }
-  const { name, email, phone, password } = req.body;
+  const { name, email, phone, password, role } = req.body;
   if (!name || !email || !phone || !password) {
     return next(new ErrorHandler("Please fill full form!", 400));
   }
+  const userRole = role === "teacher" ? "teacher" : "student";
   let user = await User.findOne({ email });
   if (user) {
     return next(new ErrorHandler("User already exists!", 400));
@@ -45,6 +46,7 @@ export const register = catchAsyncErrors(async (req, res, next) => {
     email,
     phone,
     password,
+    role: userRole,
     avatar: {
       public_id: cloudinaryResponse.public_id,
       url: cloudinaryResponse.secure_url,
@@ -86,5 +88,17 @@ export const myProfile = catchAsyncErrors((req, res, next) => {
   res.status(200).json({
     success: true,
     user,
+  });
+});
+
+export const getStudents = catchAsyncErrors(async (req, res) => {
+  const filter = { role: "student" };
+  if (req.user.institutionId) filter.institutionId = req.user.institutionId;
+  const students = await User.find(filter)
+    .select("name email phone avatar externalId classLevel section")
+    .sort({ name: 1 });
+  res.status(200).json({
+    success: true,
+    students,
   });
 });

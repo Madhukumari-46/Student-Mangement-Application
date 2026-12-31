@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { Button, Modal, Stack } from "react-bootstrap";
 import toast from "react-hot-toast";
+import { API_BASE_URL } from "../config/api";
 
 const CreateTaskModal = ({
   showCreateModal,
@@ -14,7 +15,7 @@ const CreateTaskModal = ({
   const handleCreateTask = async () => {
     await axios
       .post(
-        "http://localhost:4000/api/v1/task/post",
+        `${API_BASE_URL}/api/v1/task/post`,
         { title, description },
         {
           withCredentials: true,

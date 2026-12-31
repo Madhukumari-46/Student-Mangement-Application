@@ -5,12 +5,14 @@ import Button from "react-bootstrap/Button";
 import Form from "react-bootstrap/Form";
 import { Container } from "react-bootstrap";
 import { Link, Navigate } from "react-router-dom";
+import { API_BASE_URL } from "../config/api";
 
 function Register({ isAuthenticated, setIsAuthenticated }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [phone, setPhone] = useState("");
+  const [role, setRole] = useState("student");
   const [avatar, setAvatar] = useState("");
 
   const avatarHandler = (e) => {
@@ -25,9 +27,10 @@ function Register({ isAuthenticated, setIsAuthenticated }) {
     formData.append("email", email);
     formData.append("phone", phone);
     formData.append("password", password);
+    formData.append("role", role);
     formData.append("avatar", avatar);
     await axios
-      .post("http://localhost:4000/api/v1/user/register", formData, {
+      .post(`${API_BASE_URL}/api/v1/user/register`, formData, {
         withCredentials: true,
         headers: { "Content-Type": "multipart/form-data" },
       })
@@ -90,6 +93,13 @@ function Register({ isAuthenticated, setIsAuthenticated }) {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
+        </Form.Group>
+        <Form.Group className="mb-3" controlId="formRole">
+          <Form.Label>Role</Form.Label>
+          <Form.Select value={role} onChange={(e) => setRole(e.target.value)}>
+            <option value="student">Student</option>
+            <option value="teacher">Teacher / Professor</option>
+          </Form.Select>
         </Form.Group>
         <Form.Group className="mb-3" controlId="formBasicPassword">
           <Form.Label>Avatar</Form.Label>

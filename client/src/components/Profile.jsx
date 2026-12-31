@@ -36,6 +36,10 @@ const Profile = ({ user, isAuthenticated }) => {
               <p className="fw-bold">PHONE:</p>
               <p>{user.phone}</p>
             </Stack>
+            <Stack direction="horizontal" gap={3}>
+              <p className="fw-bold">ROLE:</p>
+              <p className="text-capitalize">{user.role || "student"}</p>
+            </Stack>
           </Stack>
         )}
       </Container>

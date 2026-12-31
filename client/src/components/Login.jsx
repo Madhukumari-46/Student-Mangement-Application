@@ -5,6 +5,7 @@ import axios from "axios";
 import { useState } from "react";
 import { Container } from "react-bootstrap";
 import { Link, Navigate } from "react-router-dom";
+import { API_BASE_URL } from "../config/api";
 
 function Login({ isAuthenticated, setIsAuthenticated }) {
   const [email, setEmail] = useState("");
@@ -14,7 +15,7 @@ function Login({ isAuthenticated, setIsAuthenticated }) {
     e.preventDefault();
     axios
       .post(
-        "http://localhost:4000/api/v1/user/login",
+        `${API_BASE_URL}/api/v1/user/login`,
         { email, password },
         {
           withCredentials: true,

@@ -8,6 +8,7 @@ import ViewTaskModal from "./ViewTaskModal";
 import { FaEye } from "react-icons/fa";
 import { MdEdit, MdDelete } from "react-icons/md";
 import { Navigate } from "react-router-dom";
+import { API_BASE_URL } from "../config/api";
 
 const Home = ({ isAuthenticated, tasks, setTasks, taskTitle }) => {
   const [showCreateModal, setShowCreateModal] = useState(false);
@@ -18,7 +19,7 @@ const Home = ({ isAuthenticated, tasks, setTasks, taskTitle }) => {
 
   const deleteTask = async (id) => {
     await axios
-      .delete(`http://localhost:4000/api/v1/task/delete/${id}`, {
+      .delete(`${API_BASE_URL}/api/v1/task/delete/${id}`, {
         withCredentials: true,
       })
       .then((res) => {

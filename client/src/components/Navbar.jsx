@@ -7,12 +7,16 @@ import Navbar from "react-bootstrap/Navbar";
 import NavDropdown from "react-bootstrap/NavDropdown";
 import toast from "react-hot-toast";
 import { Link } from "react-router-dom";
+import { MdNotificationsActive, MdNotificationsOff } from "react-icons/md";
+import { API_BASE_URL } from "../config/api";
 
 function Header({
   setTasks,
   setIsAuthenticated,
   isAuthenticated,
   setTaskTitle,
+  notificationPermission,
+  onEnableNotifications,
 }) {
   const [allTasks, setAllTasks] = useState([]);
   // Fetch tasks from the server when the component mounts
@@ -24,7 +28,7 @@ function Header({
   const fetchTasks = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:4000/api/v1/task/mytask",
+        `${API_BASE_URL}/api/v1/task/mytask`,
         { withCredentials: true }
       );
       setAllTasks(response.data.tasks);
@@ -37,7 +41,7 @@ function Header({
   const handleLogout = async () => {
     try {
       const { data } = await axios.get(
-        "http://localhost:4000/api/v1/user/logout",
+        `${API_BASE_URL}/api/v1/user/logout`,
         { withCredentials: "true" }
       );
       toast.success(data.message);
@@ -82,10 +86,10 @@ function Header({
         <Navbar.Brand href="#home">TASK MANAGER</Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="me-auto">
+          <Nav className="me-auto gap-3 align-items-lg-center">
             <Link
               to={"/"}
-              className="text-decoration-none d-flex align-items-center link-light  "
+              className="text-decoration-none d-flex align-items-center link-light"
             >
               Home
             </Link>
@@ -104,11 +108,40 @@ function Header({
               </NavDropdown.Item>
             </NavDropdown>
             <Link
+              to={"/lectures"}
+              className="text-decoration-none d-flex align-items-center link-light"
+            >
+              Lectures
+            </Link>
+            <Link
+              to={"/attendance"}
+              className="text-decoration-none d-flex align-items-center link-light"
+            >
+              Attendance
+            </Link>
+            <Link
               to={"/profile"}
-              className="text-decoration-none d-flex align-items-center link-light  "
+              className="text-decoration-none d-flex align-items-center link-light"
             >
               Profile
             </Link>
+            <Button
+              size="sm"
+              variant={
+                notificationPermission === "granted"
+                  ? "outline-success"
+                  : "outline-warning"
+              }
+              onClick={onEnableNotifications}
+              title="Enable browser push notifications"
+            >
+              {notificationPermission === "granted" ? (
+                <MdNotificationsActive />
+              ) : (
+                <MdNotificationsOff />
+              )}{" "}
+              Alerts
+            </Button>
             <Button
               className="bg-transparent border-0"
               style={{ width: "fit-content" }}
